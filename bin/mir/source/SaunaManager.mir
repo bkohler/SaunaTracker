@@ -1,0 +1,436 @@
+[ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; @symbol_importdef<2> = [Storage,1,26,33]; ]
+import Toybox.Application.Storage;
+[ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [System,3,14,20]; ]
+import Toybox.System;
+[ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 5; @symbol_classdef = [SaunaManager,5,6,18]; ]
+class SaunaManager {
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 7; @position = 25; @symbol_constdef = [STORAGE_KEY_SAUNAS,7,25,43]; ]
+    private static
+    const STORAGE_KEY_SAUNAS = "saunas_v1";
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 16; @symbol_functiondef = [getSaunas,16,20,29]; @symbol_return<0> = [Array,16,35,40]; @symbol_return<1> = [Dictionary,16,41,51]; ]
+    static
+    function getSaunas() as Array<Dictionary> {
+_home_bkohler_code_BSM_source_SaunaManager_mc_16_53_22_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 17 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_16_53_22_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_16_53_22_4_stop" ]
+        %saunas.1 = local;
+        symbol [ saunas %saunas.1 17 12 18 ];
+        symbol [ Storage %tmp.1 17 21 28 ];
+        %tmp.1 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.2 17 29 37 ];
+        %tmp.2 = getv function %tmp.1 :getValue;
+        symbol [ STORAGE_KEY_SAUNAS %tmp.4 17 38 56 ];
+        %tmp.4 = getv ? :STORAGE_KEY_SAUNAS;
+        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.4);
+        lputv %saunas.1 %tmp.5;
+        symbol [ saunas %saunas.1 17 12 18 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 18 8 ]
+_home_bkohler_code_BSM_source_SaunaManager_mc_18_8_20_8_if_stmt:
+        %tmp.6 = lgetv %saunas.1;
+        symbol [ saunas %tmp.6 18 12 18 ];
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        bf %tmp.8 @_home_bkohler_code_BSM_source_SaunaManager_mc_18_8_20_8_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_18_8_20_8_if_true:
+_home_bkohler_code_BSM_source_SaunaManager_mc_18_28_20_8_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 19 12 ]
+        %tmp.9 = newa 0 Array<Dictionary>;
+        symbol [ Array %tmp.9 19 25 30 ];
+        symbol [ Dictionary %tmp.9 19 31 41 ];
+        ret %tmp.9;
+_home_bkohler_code_BSM_source_SaunaManager_mc_18_28_20_8_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_18_8_20_8_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_18_8_20_8_if_end:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 21 8 ]
+        %tmp.10 = lgetv %saunas.1;
+        symbol [ saunas %tmp.10 21 15 21 ];
+        %tmp.11 = as %tmp.10 Array<Dictionary>;
+        symbol [ Array %tmp.11 21 25 30 ];
+        symbol [ Dictionary %tmp.11 21 31 41 ];
+        ret %tmp.11;
+_home_bkohler_code_BSM_source_SaunaManager_mc_16_53_22_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 24; @symbol_functiondef = [saveSaunas,24,20,30]; @symbol_param<0> = [saunas,24,31,37]; @symbol_param<0>_type<0> = [Array,24,41,46]; @symbol_param<0>_type<1> = [Dictionary,24,47,57]; ]
+    static
+    function saveSaunas(saunas as Array<Dictionary>) as Void {
+_home_bkohler_code_BSM_source_SaunaManager_mc_24_68_26_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 25 8 ]
+        symbol [ Storage %tmp.1 25 8 15 ];
+        %tmp.1 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.2 25 16 24 ];
+        %tmp.2 = getv function %tmp.1 :setValue;
+        symbol [ STORAGE_KEY_SAUNAS %tmp.4 25 25 43 ];
+        %tmp.4 = getv ? :STORAGE_KEY_SAUNAS;
+        %tmp.5 = lgetv %saunas;
+        symbol [ saunas %tmp.5 25 45 51 ];
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.5);
+_home_bkohler_code_BSM_source_SaunaManager_mc_24_68_26_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 28; @symbol_functiondef = [addSauna,28,20,28]; @symbol_param<0> = [name,28,29,33]; @symbol_param<0>_type<0> = [String,28,37,43]; @symbol_param<1> = [temp,28,45,49]; @symbol_param<1>_type<0> = [Number,28,53,59]; ]
+    static
+    function addSauna(name as String, temp as Number) as Void {
+_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 29 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_stop" ]
+        %saunas.1 = local;
+        symbol [ saunas %saunas.1 29 12 18 ];
+        %tmp.1 = self;
+        symbol [ getSaunas %tmp.2 29 21 30 ];
+        %tmp.2 = getv function %tmp.1 :getSaunas;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %saunas.1 %tmp.3;
+        symbol [ saunas %saunas.1 29 12 18 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 32 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_stop" ]
+        %id.2 = local;
+        symbol [ id %id.2 32 12 14 ];
+        symbol [ System %tmp.4 32 17 23 ];
+        %tmp.4 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.5 32 24 32 ];
+        %tmp.5 = getv function %tmp.4 :getTimer;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %id.2 %tmp.6;
+        symbol [ id %id.2 32 12 14 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 34 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_stop" ]
+        %newSauna.3 = local;
+        symbol [ newSauna %newSauna.3 34 12 20 ];
+        %tmp.7 = newd 3;
+        %tmp.8 = "id";
+        %tmp.9 = lgetv %id.2;
+        symbol [ id %tmp.9 35 20 22 ];
+        %tmp.10 = dup %tmp.7;
+        %tmp.11 = aputv %tmp.10 %tmp.8 %tmp.9;
+        %tmp.12 = "name";
+        %tmp.13 = lgetv %name;
+        symbol [ name %tmp.13 36 22 26 ];
+        %tmp.14 = dup %tmp.11;
+        %tmp.15 = aputv %tmp.14 %tmp.12 %tmp.13;
+        %tmp.16 = "temp";
+        %tmp.17 = lgetv %temp;
+        symbol [ temp %tmp.17 37 22 26 ];
+        %tmp.18 = dup %tmp.15;
+        %tmp.19 = aputv %tmp.18 %tmp.16 %tmp.17;
+        lputv %newSauna.3 %tmp.19;
+        symbol [ newSauna %newSauna.3 34 12 20 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 40 8 ]
+        %tmp.20 = lgetv %saunas.1;
+        symbol [ saunas %tmp.20 40 8 14 ];
+        symbol [ add %tmp.21 40 15 18 ];
+        %tmp.21 = getv function %tmp.20 :add;
+        %tmp.22 = lgetv %newSauna.3;
+        symbol [ newSauna %tmp.22 40 19 27 ];
+        invoke %tmp.20 %tmp.21(%tmp.22);
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 41 8 ]
+        %tmp.23 = self;
+        symbol [ saveSaunas %tmp.24 41 8 18 ];
+        %tmp.24 = getv function %tmp.23 :saveSaunas;
+        %tmp.25 = lgetv %saunas.1;
+        symbol [ saunas %tmp.25 41 19 25 ];
+        invoke %tmp.23 %tmp.24(%tmp.25);
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 42 8 ]
+        symbol [ System %tmp.26 42 8 14 ];
+        %tmp.26 = getm $.Toybox.System;
+        symbol [ println %tmp.27 42 15 22 ];
+        %tmp.27 = getv function %tmp.26 :println;
+        %tmp.28 = "Added Sauna: ";
+        %tmp.29 = lgetv %name;
+        symbol [ name %tmp.29 42 41 45 ];
+        %tmp.30 = add %tmp.28 %tmp.29;
+        invoke %tmp.26 %tmp.27(%tmp.30);
+_home_bkohler_code_BSM_source_SaunaManager_mc_28_69_43_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 45; @symbol_functiondef = [updateSauna,45,20,31]; @symbol_param<0> = [id,45,32,34]; @symbol_param<0>_type<0> = [Number,45,38,44]; @symbol_param<1> = [name,45,46,50]; @symbol_param<1>_type<0> = [String,45,54,60]; @symbol_param<2> = [temp,45,62,66]; @symbol_param<2>_type<0> = [Number,45,70,76]; ]
+    static
+    function updateSauna(id as Number, name as String, temp as Number) as Void {
+_home_bkohler_code_BSM_source_SaunaManager_mc_45_86_57_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 46 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_45_86_57_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_45_86_57_4_stop" ]
+        %saunas.1 = local;
+        symbol [ saunas %saunas.1 46 12 18 ];
+        %tmp.1 = self;
+        symbol [ getSaunas %tmp.2 46 21 30 ];
+        %tmp.2 = getv function %tmp.1 :getSaunas;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %saunas.1 %tmp.3;
+        symbol [ saunas %saunas.1 46 12 18 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 47 8 ]
+        for @_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_test @_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_incr @_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_init:
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_begin" "_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 47 17 18 ];
+        %tmp.4 = 0;
+        lputv %i.2 %tmp.4;
+        symbol [ i %i.2 47 17 18 ];
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_test:
+        %tmp.5 = lgetv %i.2;
+        symbol [ i %tmp.5 47 24 25 ];
+        %tmp.6 = lgetv %saunas.1;
+        symbol [ saunas %tmp.6 47 28 34 ];
+        symbol [ size %tmp.7 47 35 39 ];
+        %tmp.7 = getv function %tmp.6 :size;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = lt %tmp.5 %tmp.8;
+        bf %tmp.9 @_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_begin:
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_48_56_8_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 48 12 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_47_48_56_8_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_47_48_56_8_stop" ]
+        %s.3 = local;
+        symbol [ s %s.3 48 16 17 ];
+        %tmp.10 = lgetv %saunas.1;
+        symbol [ saunas %tmp.10 48 20 26 ];
+        %tmp.11 = lgetv %i.2;
+        symbol [ i %tmp.11 48 27 28 ];
+        %tmp.12 = agetv %tmp.10 %tmp.11;
+        lputv %s.3 %tmp.12;
+        symbol [ s %s.3 48 16 17 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 49 12 ]
+_home_bkohler_code_BSM_source_SaunaManager_mc_49_12_55_12_if_stmt:
+        %tmp.13 = lgetv %s.3;
+        symbol [ s %tmp.13 49 16 17 ];
+        %tmp.14 = "id";
+        %tmp.15 = agetv %tmp.13 %tmp.14;
+        %tmp.16 = lgetv %id;
+        symbol [ id %tmp.16 49 27 29 ];
+        %tmp.17 = eq %tmp.15 %tmp.16;
+        bf %tmp.17 @_home_bkohler_code_BSM_source_SaunaManager_mc_49_12_55_12_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_49_12_55_12_if_true:
+_home_bkohler_code_BSM_source_SaunaManager_mc_49_31_55_12_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 50 16 ]
+        %tmp.18 = lgetv %s.3;
+        symbol [ s %tmp.18 50 16 17 ];
+        %tmp.19 = lgetv %name;
+        symbol [ name %tmp.19 50 28 32 ];
+        %tmp.20 = "name";
+        aputv %tmp.18 %tmp.20 %tmp.19;
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 51 16 ]
+        %tmp.21 = lgetv %s.3;
+        symbol [ s %tmp.21 51 16 17 ];
+        %tmp.22 = lgetv %temp;
+        symbol [ temp %tmp.22 51 28 32 ];
+        %tmp.23 = "temp";
+        aputv %tmp.21 %tmp.23 %tmp.22;
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 52 16 ]
+        %tmp.24 = lgetv %saunas.1;
+        symbol [ saunas %tmp.24 52 16 22 ];
+        %tmp.25 = lgetv %s.3;
+        symbol [ s %tmp.25 52 28 29 ];
+        %tmp.26 = lgetv %i.2;
+        symbol [ i %tmp.26 52 23 24 ];
+        aputv %tmp.24 %tmp.26 %tmp.25;
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 53 16 ]
+        %tmp.27 = self;
+        symbol [ saveSaunas %tmp.28 53 16 26 ];
+        %tmp.28 = getv function %tmp.27 :saveSaunas;
+        %tmp.29 = lgetv %saunas.1;
+        symbol [ saunas %tmp.29 53 27 33 ];
+        invoke %tmp.27 %tmp.28(%tmp.29);
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 54 16 ]
+        ret ?;
+_home_bkohler_code_BSM_source_SaunaManager_mc_49_31_55_12_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_49_12_55_12_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_49_12_55_12_if_end:
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_48_56_8_stop:
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_incr:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 47 ]
+        %tmp.32 = lgetv %i.2;
+        symbol [ i %tmp.32 47 43 44 ];
+        %tmp.33 = add %tmp.32 1;
+        lputv %i.2 %tmp.33;
+        symbol [ i %i.2 47 43 44 ];
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_test;
+_home_bkohler_code_BSM_source_SaunaManager_mc_47_8_56_8_for_end:
+_home_bkohler_code_BSM_source_SaunaManager_mc_45_86_57_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 59; @symbol_functiondef = [deleteSauna,59,20,31]; @symbol_param<0> = [id,59,32,34]; @symbol_param<0>_type<0> = [Number,59,38,44]; ]
+    static
+    function deleteSauna(id as Number) as Void {
+_home_bkohler_code_BSM_source_SaunaManager_mc_59_54_71_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 60 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_59_54_71_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_59_54_71_4_stop" ]
+        %saunas.1 = local;
+        symbol [ saunas %saunas.1 60 12 18 ];
+        %tmp.1 = self;
+        symbol [ getSaunas %tmp.2 60 21 30 ];
+        %tmp.2 = getv function %tmp.1 :getSaunas;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %saunas.1 %tmp.3;
+        symbol [ saunas %saunas.1 60 12 18 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 61 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_59_54_71_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_59_54_71_4_stop" ]
+        %newSaunas.2 = local;
+        symbol [ newSaunas %newSaunas.2 61 12 21 ];
+        %tmp.4 = newa 0 Array<Dictionary>;
+        symbol [ Array %tmp.4 61 30 35 ];
+        symbol [ Dictionary %tmp.4 61 36 46 ];
+        lputv %newSaunas.2 %tmp.4;
+        symbol [ newSaunas %newSaunas.2 61 12 21 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 63 8 ]
+        for @_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_test @_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_incr @_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_init:
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_begin" "_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 63 17 18 ];
+        %tmp.5 = 0;
+        lputv %i.3 %tmp.5;
+        symbol [ i %i.3 63 17 18 ];
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_test:
+        %tmp.6 = lgetv %i.3;
+        symbol [ i %tmp.6 63 24 25 ];
+        %tmp.7 = lgetv %saunas.1;
+        symbol [ saunas %tmp.7 63 28 34 ];
+        symbol [ size %tmp.8 63 35 39 ];
+        %tmp.8 = getv function %tmp.7 :size;
+        %tmp.9 = invoke %tmp.7 %tmp.8();
+        %tmp.10 = lt %tmp.6 %tmp.9;
+        bf %tmp.10 @_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_begin:
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_48_67_8_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 64 12 ]
+_home_bkohler_code_BSM_source_SaunaManager_mc_64_12_66_12_if_stmt:
+        %tmp.11 = lgetv %saunas.1;
+        symbol [ saunas %tmp.11 64 16 22 ];
+        %tmp.12 = lgetv %i.3;
+        symbol [ i %tmp.12 64 23 24 ];
+        %tmp.13 = agetv %tmp.11 %tmp.12;
+        %tmp.14 = "id";
+        %tmp.15 = agetv %tmp.13 %tmp.14;
+        %tmp.16 = lgetv %id;
+        symbol [ id %tmp.16 64 35 37 ];
+        %tmp.17 = ne %tmp.15 %tmp.16;
+        bf %tmp.17 @_home_bkohler_code_BSM_source_SaunaManager_mc_64_12_66_12_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_64_12_66_12_if_true:
+_home_bkohler_code_BSM_source_SaunaManager_mc_64_39_66_12_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 65 16 ]
+        %tmp.18 = lgetv %newSaunas.2;
+        symbol [ newSaunas %tmp.18 65 16 25 ];
+        symbol [ add %tmp.19 65 26 29 ];
+        %tmp.19 = getv function %tmp.18 :add;
+        %tmp.20 = lgetv %saunas.1;
+        symbol [ saunas %tmp.20 65 30 36 ];
+        %tmp.21 = lgetv %i.3;
+        symbol [ i %tmp.21 65 37 38 ];
+        %tmp.22 = agetv %tmp.20 %tmp.21;
+        invoke %tmp.18 %tmp.19(%tmp.22);
+_home_bkohler_code_BSM_source_SaunaManager_mc_64_39_66_12_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_64_12_66_12_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_64_12_66_12_if_end:
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_48_67_8_stop:
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_incr:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 63 ]
+        %tmp.25 = lgetv %i.3;
+        symbol [ i %tmp.25 63 43 44 ];
+        %tmp.26 = add %tmp.25 1;
+        lputv %i.3 %tmp.26;
+        symbol [ i %i.3 63 43 44 ];
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_test;
+_home_bkohler_code_BSM_source_SaunaManager_mc_63_8_67_8_for_end:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 69 8 ]
+        %tmp.27 = self;
+        symbol [ saveSaunas %tmp.28 69 8 18 ];
+        %tmp.28 = getv function %tmp.27 :saveSaunas;
+        %tmp.29 = lgetv %newSaunas.2;
+        symbol [ newSaunas %tmp.29 69 19 28 ];
+        invoke %tmp.27 %tmp.28(%tmp.29);
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 70 8 ]
+        symbol [ System %tmp.30 70 8 14 ];
+        %tmp.30 = getm $.Toybox.System;
+        symbol [ println %tmp.31 70 15 22 ];
+        %tmp.31 = getv function %tmp.30 :println;
+        %tmp.32 = "Deleted Sauna ID: ";
+        %tmp.33 = lgetv %id;
+        symbol [ id %tmp.33 70 46 48 ];
+        %tmp.34 = add %tmp.32 %tmp.33;
+        invoke %tmp.30 %tmp.31(%tmp.34);
+_home_bkohler_code_BSM_source_SaunaManager_mc_59_54_71_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 73; @symbol_functiondef = [getSauna,73,20,28]; @symbol_param<0> = [id,73,29,31]; @symbol_param<0>_type<0> = [Number,73,35,41]; @symbol_return<0> = [Dictionary,73,46,56]; ]
+    static
+    function getSauna(id as Number) as Dictionary or Null {
+_home_bkohler_code_BSM_source_SaunaManager_mc_73_58_81_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 74 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_73_58_81_4_start" "_home_bkohler_code_BSM_source_SaunaManager_mc_73_58_81_4_stop" ]
+        %saunas.1 = local;
+        symbol [ saunas %saunas.1 74 12 18 ];
+        %tmp.1 = self;
+        symbol [ getSaunas %tmp.2 74 21 30 ];
+        %tmp.2 = getv function %tmp.1 :getSaunas;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %saunas.1 %tmp.3;
+        symbol [ saunas %saunas.1 74 12 18 ];
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 75 8 ]
+        for @_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_test @_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_incr @_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_init:
+        [ "_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_begin" "_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 75 17 18 ];
+        %tmp.4 = 0;
+        lputv %i.2 %tmp.4;
+        symbol [ i %i.2 75 17 18 ];
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_test:
+        %tmp.5 = lgetv %i.2;
+        symbol [ i %tmp.5 75 24 25 ];
+        %tmp.6 = lgetv %saunas.1;
+        symbol [ saunas %tmp.6 75 28 34 ];
+        symbol [ size %tmp.7 75 35 39 ];
+        %tmp.7 = getv function %tmp.6 :size;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = lt %tmp.5 %tmp.8;
+        bf %tmp.9 @_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_begin:
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_48_79_8_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 76 12 ]
+_home_bkohler_code_BSM_source_SaunaManager_mc_76_12_78_12_if_stmt:
+        %tmp.10 = lgetv %saunas.1;
+        symbol [ saunas %tmp.10 76 16 22 ];
+        %tmp.11 = lgetv %i.2;
+        symbol [ i %tmp.11 76 23 24 ];
+        %tmp.12 = agetv %tmp.10 %tmp.11;
+        %tmp.13 = "id";
+        %tmp.14 = agetv %tmp.12 %tmp.13;
+        %tmp.15 = lgetv %id;
+        symbol [ id %tmp.15 76 35 37 ];
+        %tmp.16 = eq %tmp.14 %tmp.15;
+        bf %tmp.16 @_home_bkohler_code_BSM_source_SaunaManager_mc_76_12_78_12_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_76_12_78_12_if_true:
+_home_bkohler_code_BSM_source_SaunaManager_mc_76_39_78_12_start:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 77 16 ]
+        %tmp.17 = lgetv %saunas.1;
+        symbol [ saunas %tmp.17 77 23 29 ];
+        %tmp.18 = lgetv %i.2;
+        symbol [ i %tmp.18 77 30 31 ];
+        %tmp.19 = agetv %tmp.17 %tmp.18;
+        ret %tmp.19;
+_home_bkohler_code_BSM_source_SaunaManager_mc_76_39_78_12_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_76_12_78_12_if_end;
+_home_bkohler_code_BSM_source_SaunaManager_mc_76_12_78_12_if_end:
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_48_79_8_stop:
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_incr:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 75 ]
+        %tmp.22 = lgetv %i.2;
+        symbol [ i %tmp.22 75 43 44 ];
+        %tmp.23 = add %tmp.22 1;
+        lputv %i.2 %tmp.23;
+        symbol [ i %i.2 75 43 44 ];
+        goto @_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_test;
+_home_bkohler_code_BSM_source_SaunaManager_mc_75_8_79_8_for_end:
+[ "/home/bkohler/code/BSM/source/SaunaManager.mc" 80 8 ]
+        %tmp.24 = null;
+        ret %tmp.24;
+_home_bkohler_code_BSM_source_SaunaManager_mc_73_58_81_4_stop:
+    }
+}
+[ @file = "/home/bkohler/code/BSM/source/SaunaManager.mc"; @line = 1; ]
+<init> {
+}

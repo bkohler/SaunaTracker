@@ -1,0 +1,4 @@
+<layout id="MainLayout">
+    <label id="WelcomeLabel" x="center" y="center" text="@Strings.AppName" justification="Graphics.TEXT_JUSTIFY_CENTER" color="Graphics.COLOR_WHITE" font="Graphics.FONT_MEDIUM" />
+    <label id="PressMenuLabel" x="center" y="60%" text="Press Menu/Select" justification="Graphics.TEXT_JUSTIFY_CENTER" color="Graphics.COLOR_LT_GRAY" font="Graphics.FONT_XTINY" />
+</layout>

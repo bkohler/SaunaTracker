@@ -1,0 +1,137 @@
+[ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [WatchUi,2,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 4; @symbol_classdef = [SaunaTrackerDelegate,4,6,26]; @symbol_extends<0> = [WatchUi,4,35,42]; @symbol_extends<1> = [BehaviorDelegate,4,43,59]; ]
+class SaunaTrackerDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 6; @symbol_functiondef = [initialize,6,13,23]; ]
+    function initialize() as Void {
+_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_6_26_8_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 7 8 ]
+        symbol [ BehaviorDelegate %tmp.2 7 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 7 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_6_26_8_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 10; @symbol_functiondef = [onMenu,10,13,19]; @symbol_return<0> = [Boolean,10,25,32]; ]
+    function onMenu() as Boolean {
+_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_10_33_20_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 12 8 ]
+        [ "_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_10_33_20_4_start" "_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_10_33_20_4_stop" ]
+        %menu.1 = local;
+        symbol [ menu %menu.1 12 12 16 ];
+        symbol [ WatchUi %tmp.3 12 23 30 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ Menu %tmp.4 12 31 35 ];
+        %tmp.4 = getv function ? %tmp.3 :Menu;
+        %tmp.1 = newc %tmp.4 ();
+        lputv %menu.1 %tmp.1;
+        symbol [ menu %menu.1 12 12 16 ];
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 13 8 ]
+        %tmp.5 = lgetv %menu.1;
+        symbol [ menu %tmp.5 13 8 12 ];
+        symbol [ setTitle %tmp.6 13 13 21 ];
+        %tmp.6 = getv function %tmp.5 :setTitle;
+        %tmp.7 = "Sauna Tracker";
+        invoke %tmp.5 %tmp.6(%tmp.7);
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 14 8 ]
+        %tmp.8 = lgetv %menu.1;
+        symbol [ menu %tmp.8 14 8 12 ];
+        symbol [ addItem %tmp.9 14 13 20 ];
+        %tmp.9 = getv function %tmp.8 :addItem;
+        symbol [ WatchUi %tmp.10 14 21 28 ];
+        %tmp.10 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.11 14 29 41 ];
+        %tmp.11 = getv function %tmp.10 :loadResource;
+        symbol [ Rez %tmp.13 14 42 45 ];
+        %tmp.13 = getv ? :Rez;
+        symbol [ Strings %tmp.14 14 46 53 ];
+        %tmp.14 = getv %tmp.13 :Strings;
+        symbol [ StartSession %tmp.15 14 54 66 ];
+        %tmp.15 = getv %tmp.14 :StartSession;
+        %tmp.16 = invoke %tmp.10 %tmp.11(%tmp.15);
+        %tmp.18 = const :start_session;
+        symbol [ start_session %tmp.18 14 70 83 const ];
+        invoke %tmp.8 %tmp.9(%tmp.16, %tmp.18);
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 15 8 ]
+        %tmp.19 = lgetv %menu.1;
+        symbol [ menu %tmp.19 15 8 12 ];
+        symbol [ addItem %tmp.20 15 13 20 ];
+        %tmp.20 = getv function %tmp.19 :addItem;
+        symbol [ WatchUi %tmp.21 15 21 28 ];
+        %tmp.21 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.22 15 29 41 ];
+        %tmp.22 = getv function %tmp.21 :loadResource;
+        symbol [ Rez %tmp.24 15 42 45 ];
+        %tmp.24 = getv ? :Rez;
+        symbol [ Strings %tmp.25 15 46 53 ];
+        %tmp.25 = getv %tmp.24 :Strings;
+        symbol [ Configure %tmp.26 15 54 63 ];
+        %tmp.26 = getv %tmp.25 :Configure;
+        %tmp.27 = invoke %tmp.21 %tmp.22(%tmp.26);
+        %tmp.29 = const :configure;
+        symbol [ configure %tmp.29 15 67 76 const ];
+        invoke %tmp.19 %tmp.20(%tmp.27, %tmp.29);
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 16 8 ]
+        %tmp.30 = lgetv %menu.1;
+        symbol [ menu %tmp.30 16 8 12 ];
+        symbol [ addItem %tmp.31 16 13 20 ];
+        %tmp.31 = getv function %tmp.30 :addItem;
+        symbol [ WatchUi %tmp.32 16 21 28 ];
+        %tmp.32 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.33 16 29 41 ];
+        %tmp.33 = getv function %tmp.32 :loadResource;
+        symbol [ Rez %tmp.35 16 42 45 ];
+        %tmp.35 = getv ? :Rez;
+        symbol [ Strings %tmp.36 16 46 53 ];
+        %tmp.36 = getv %tmp.35 :Strings;
+        symbol [ History %tmp.37 16 54 61 ];
+        %tmp.37 = getv %tmp.36 :History;
+        %tmp.38 = invoke %tmp.32 %tmp.33(%tmp.37);
+        %tmp.40 = const :history;
+        symbol [ history %tmp.40 16 65 72 const ];
+        invoke %tmp.30 %tmp.31(%tmp.38, %tmp.40);
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 18 8 ]
+        symbol [ WatchUi %tmp.41 18 8 15 ];
+        %tmp.41 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.42 18 16 24 ];
+        %tmp.42 = getv function %tmp.41 :pushView;
+        %tmp.43 = lgetv %menu.1;
+        symbol [ menu %tmp.43 18 25 29 ];
+        symbol [ SaunaMainMenuDelegate %tmp.47 18 35 56 ];
+        %tmp.47 = getv ? :SaunaMainMenuDelegate;
+        %tmp.44 = newc %tmp.47 ();
+        symbol [ WatchUi %tmp.48 18 60 67 ];
+        %tmp.48 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.49 18 68 76 ];
+        %tmp.49 = getv %tmp.48 :SLIDE_UP;
+        invoke %tmp.41 %tmp.42(%tmp.43, %tmp.44, %tmp.49);
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 19 8 ]
+        %tmp.50 = true;
+        ret %tmp.50;
+_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_10_33_20_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 22; @symbol_functiondef = [onSelect,22,13,21]; @symbol_return<0> = [Boolean,22,27,34]; ]
+    function onSelect() as Boolean {
+_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_22_35_25_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc" 24 8 ]
+        %tmp.1 = self;
+        symbol [ onMenu %tmp.2 24 15 21 ];
+        %tmp.2 = getv function %tmp.1 :onMenu;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        ret %tmp.3;
+_home_bkohler_code_BSM_source_SaunaTrackerDelegate_mc_22_35_25_4_stop:
+    }
+}
+[ @file = "/home/bkohler/code/BSM/source/SaunaTrackerDelegate.mc"; @line = 1; ]
+<init> {
+}

@@ -1,0 +1,81 @@
+[ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [WatchUi,1,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 4; @symbol_classdef = [SaunaEditDelegate,4,6,23]; @symbol_extends<0> = [WatchUi,4,32,39]; @symbol_extends<1> = [MenuInputDelegate,4,40,57]; ]
+class SaunaEditDelegate extends WatchUi.MenuInputDelegate {
+    [ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 6; @position = 8; @symbol_vardef = [saunaId,6,8,15]; @symbol_type<0> = [Number,6,19,25]; ]
+    var saunaId as Number;
+    [ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 8; @symbol_functiondef = [initialize,8,13,23]; @symbol_param<0> = [id,8,24,26]; @symbol_param<0>_type<0> = [Number,8,30,36]; ]
+    function initialize(id as Number) as Void {
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_8_38_11_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc" 9 8 ]
+        symbol [ MenuInputDelegate %tmp.2 9 8 25 ];
+        %tmp.2 = getv ? :MenuInputDelegate;
+        symbol [ initialize %tmp.3 9 26 36 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc" 10 8 ]
+        %tmp.4 = lgetv %id;
+        symbol [ id %tmp.4 10 18 20 ];
+        symbol [ saunaId ? 10 8 15 ];
+        putv self :saunaId %tmp.4;
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_8_38_11_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 13; @symbol_functiondef = [onMenuItem,13,13,23]; @symbol_param<0> = [item,13,24,28]; @symbol_param<0>_type<0> = [Symbol,13,32,38]; ]
+    function onMenuItem(item as Symbol) as Void {
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_13_48_19_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc" 14 8 ]
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_8_18_8_if_stmt:
+        %tmp.1 = lgetv %item;
+        symbol [ item %tmp.1 14 12 16 ];
+        %tmp.3 = const :delete;
+        symbol [ delete %tmp.3 14 21 27 const ];
+        %tmp.4 = eq %tmp.1 %tmp.3;
+        bf %tmp.4 @_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_8_18_8_if_end;
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_8_18_8_if_true:
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_29_18_8_start:
+[ "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc" 15 12 ]
+        symbol [ SaunaManager %tmp.6 15 12 24 ];
+        %tmp.6 = getv ? :SaunaManager;
+        symbol [ deleteSauna %tmp.7 15 25 36 ];
+        %tmp.7 = getv function %tmp.6 :deleteSauna;
+        symbol [ saunaId %tmp.9 15 37 44 ];
+        %tmp.9 = getv ? :saunaId;
+        invoke %tmp.6 %tmp.7(%tmp.9);
+[ "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc" 16 12 ]
+        symbol [ WatchUi %tmp.10 16 12 19 ];
+        %tmp.10 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.11 16 20 27 ];
+        %tmp.11 = getv function %tmp.10 :popView;
+        symbol [ WatchUi %tmp.12 16 28 35 ];
+        %tmp.12 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_IMMEDIATE %tmp.13 16 36 51 ];
+        %tmp.13 = getv %tmp.12 :SLIDE_IMMEDIATE;
+        invoke %tmp.10 %tmp.11(%tmp.13);
+[ "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc" 17 12 ]
+        symbol [ WatchUi %tmp.14 17 12 19 ];
+        %tmp.14 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.15 17 20 27 ];
+        %tmp.15 = getv function %tmp.14 :popView;
+        symbol [ WatchUi %tmp.16 17 28 35 ];
+        %tmp.16 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_IMMEDIATE %tmp.17 17 36 51 ];
+        %tmp.17 = getv %tmp.16 :SLIDE_IMMEDIATE;
+        invoke %tmp.14 %tmp.15(%tmp.17);
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_29_18_8_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_8_18_8_if_end;
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_14_8_18_8_if_end:
+_home_bkohler_code_BSM_source_SaunaEditDelegate_mc_13_48_19_4_stop:
+    }
+}
+[ @file = "/home/bkohler/code/BSM/source/SaunaEditDelegate.mc"; @line = 1; ]
+<init> {
+}

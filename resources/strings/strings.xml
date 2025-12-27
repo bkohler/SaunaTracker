@@ -1,0 +1,6 @@
+<resources>
+    <string id="AppName">SaunaTracker</string>
+    <string id="StartSession">Start Session</string>
+    <string id="Configure">Configure Saunas</string>
+    <string id="History">History</string>
+</resources>

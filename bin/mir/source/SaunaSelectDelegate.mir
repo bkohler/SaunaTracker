@@ -1,0 +1,167 @@
+[ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [WatchUi,1,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 4; @symbol_classdef = [SaunaSelectDelegate,4,6,25]; @symbol_extends<0> = [WatchUi,4,34,41]; @symbol_extends<1> = [MenuInputDelegate,4,42,59]; ]
+class SaunaSelectDelegate extends WatchUi.MenuInputDelegate {
+    [ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 6; @symbol_functiondef = [initialize,6,13,23]; ]
+    function initialize() as Void {
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_6_26_8_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 7 8 ]
+        symbol [ MenuInputDelegate %tmp.2 7 8 25 ];
+        %tmp.2 = getv ? :MenuInputDelegate;
+        symbol [ initialize %tmp.3 7 26 36 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_6_26_8_4_stop:
+    }
+    [ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 10; @symbol_functiondef = [onMenuItem,10,13,23]; @symbol_param<0> = [item,10,24,28]; @symbol_param<0>_type<0> = [Symbol,10,32,38]; ]
+    function onMenuItem(item as Symbol) as Void {
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_10_48_26_4_start:
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 11 8 ]
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_8_25_8_if_stmt:
+        %tmp.1 = lgetv %item;
+        symbol [ item %tmp.1 11 12 16 ];
+        symbol [ Number %tmp.3 11 28 34 ];
+        %tmp.3 = getv ? :Number;
+        %tmp.4 = isa %tmp.1 %tmp.3;
+        bf %tmp.4 @_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_8_25_8_if_end;
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_8_25_8_if_true:
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_36_25_8_start:
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 12 12 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_36_25_8_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_36_25_8_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 12 16 18 ];
+        %tmp.5 = lgetv %item;
+        symbol [ item %tmp.5 12 21 25 ];
+        %tmp.6 = as %tmp.5 { (Number) };
+        %tmp.7 = as %tmp.6 Number;
+        symbol [ Number %tmp.7 12 29 35 ];
+        lputv %id.1 %tmp.7;
+        symbol [ id %id.1 12 16 18 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 13 12 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_36_25_8_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_36_25_8_stop" ]
+        %sauna.2 = local;
+        symbol [ sauna %sauna.2 13 16 21 ];
+        symbol [ SaunaManager %tmp.9 13 24 36 ];
+        %tmp.9 = getv ? :SaunaManager;
+        symbol [ getSauna %tmp.10 13 37 45 ];
+        %tmp.10 = getv function %tmp.9 :getSauna;
+        %tmp.11 = lgetv %id.1;
+        symbol [ id %tmp.11 13 46 48 ];
+        %tmp.12 = invoke %tmp.9 %tmp.10(%tmp.11);
+        lputv %sauna.2 %tmp.12;
+        symbol [ sauna %sauna.2 13 16 21 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 14 12 ]
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_12_24_12_if_stmt:
+        %tmp.13 = lgetv %sauna.2;
+        symbol [ sauna %tmp.13 14 16 21 ];
+        %tmp.14 = null;
+        %tmp.15 = ne %tmp.13 %tmp.14;
+        bf %tmp.15 @_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_12_24_12_if_end;
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_12_24_12_if_true:
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_start:
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 15 16 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_stop" ]
+        %name.3 = local;
+        symbol [ name %name.3 15 20 24 ];
+        %tmp.16 = lgetv %sauna.2;
+        symbol [ sauna %tmp.16 15 27 32 ];
+        %tmp.17 = as %tmp.16 { (!Null) };
+        %tmp.18 = "name";
+        %tmp.19 = agetv %tmp.17 %tmp.18;
+        %tmp.20 = as %tmp.19 String;
+        symbol [ String %tmp.20 15 44 50 ];
+        lputv %name.3 %tmp.20;
+        symbol [ name %name.3 15 20 24 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 16 16 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_stop" ]
+        %temp.4 = local;
+        symbol [ temp %temp.4 16 20 24 ];
+        %tmp.21 = lgetv %sauna.2;
+        symbol [ sauna %tmp.21 16 27 32 ];
+        %tmp.22 = as %tmp.21 { (!Null) };
+        %tmp.23 = "temp";
+        %tmp.24 = agetv %tmp.22 %tmp.23;
+        %tmp.25 = as %tmp.24 Number;
+        symbol [ Number %tmp.25 16 44 50 ];
+        lputv %temp.4 %tmp.25;
+        symbol [ temp %temp.4 16 20 24 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 18 16 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_stop" ]
+        %recorder.5 = local;
+        symbol [ recorder %recorder.5 18 20 28 ];
+        symbol [ SessionRecorder %tmp.29 18 35 50 ];
+        %tmp.29 = getv ? :SessionRecorder;
+        %tmp.26 = newc %tmp.29 ();
+        lputv %recorder.5 %tmp.26;
+        symbol [ recorder %recorder.5 18 20 28 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 19 16 ]
+        %tmp.30 = lgetv %recorder.5;
+        symbol [ recorder %tmp.30 19 16 24 ];
+        symbol [ startSession %tmp.31 19 25 37 ];
+        %tmp.31 = getv function %tmp.30 :startSession;
+        %tmp.32 = lgetv %name.3;
+        symbol [ name %tmp.32 19 38 42 ];
+        %tmp.33 = lgetv %temp.4;
+        symbol [ temp %tmp.33 19 44 48 ];
+        invoke %tmp.30 %tmp.31(%tmp.32, %tmp.33);
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 21 16 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_stop" ]
+        %view.6 = local;
+        symbol [ view %view.6 21 20 24 ];
+        symbol [ SessionView %tmp.37 21 31 42 ];
+        %tmp.37 = getv ? :SessionView;
+        %tmp.38 = lgetv %name.3;
+        symbol [ name %tmp.38 21 43 47 ];
+        %tmp.39 = lgetv %temp.4;
+        symbol [ temp %tmp.39 21 49 53 ];
+        %tmp.34 = newc %tmp.37 (%tmp.38, %tmp.39);
+        lputv %view.6 %tmp.34;
+        symbol [ view %view.6 21 20 24 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 22 16 ]
+        [ "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_start" "_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_stop" ]
+        %delegate.7 = local;
+        symbol [ delegate %delegate.7 22 20 28 ];
+        symbol [ SessionDelegate %tmp.43 22 35 50 ];
+        %tmp.43 = getv ? :SessionDelegate;
+        %tmp.44 = lgetv %view.6;
+        symbol [ view %tmp.44 22 51 55 ];
+        %tmp.45 = lgetv %recorder.5;
+        symbol [ recorder %tmp.45 22 57 65 ];
+        %tmp.40 = newc %tmp.43 (%tmp.44, %tmp.45);
+        lputv %delegate.7 %tmp.40;
+        symbol [ delegate %delegate.7 22 20 28 ];
+[ "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc" 23 16 ]
+        symbol [ WatchUi %tmp.46 23 16 23 ];
+        %tmp.46 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.47 23 24 32 ];
+        %tmp.47 = getv function %tmp.46 :pushView;
+        %tmp.48 = lgetv %view.6;
+        symbol [ view %tmp.48 23 33 37 ];
+        %tmp.49 = lgetv %delegate.7;
+        symbol [ delegate %tmp.49 23 39 47 ];
+        symbol [ WatchUi %tmp.50 23 49 56 ];
+        %tmp.50 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.51 23 57 67 ];
+        %tmp.51 = getv %tmp.50 :SLIDE_LEFT;
+        invoke %tmp.46 %tmp.47(%tmp.48, %tmp.49, %tmp.51);
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_31_24_12_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_12_24_12_if_end;
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_14_12_24_12_if_end:
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_36_25_8_stop:
+        goto @_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_8_25_8_if_end;
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_11_8_25_8_if_end:
+_home_bkohler_code_BSM_source_SaunaSelectDelegate_mc_10_48_26_4_stop:
+    }
+}
+[ @file = "/home/bkohler/code/BSM/source/SaunaSelectDelegate.mc"; @line = 1; ]
+<init> {
+}
